@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos de Mari - Academia Creativa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="logo">Mariangel</a>
+        <nav>
+            <div class="menu-container">
+                <button class="menu-btn">⋮</button>
+                <div class="menu-content">
+                    <a href="https://wa.me/123456789" target="_blank">Contacto: +123 456 789</a>
+                    <a href="#">¿Quién creó esta web?</a>
+                    <a href="certificados.html">Certificados</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Aprende el Arte de Crear.</h1>
+                <p>Marketing Digital, Diseño Gráfico y Moda.</p>
+                <img src="Logo for The Grid Tennis Club - Ace Your Brand Identity.jpg" alt="Logo Academia"
+                    style="width: 150px; margin-top: 20px; border-radius: 50%; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                <br><br>
+                <button class="btn"
+                    onclick="document.getElementById('cursos-section').scrollIntoView({behavior:'smooth'})">Explorar
+                    Cursos</button>
+            </div>
+        </section>
+
+        <section id="cursos-section" style="padding: 4rem 5%;">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem; color: var(--raspberry);">Nuestros
+                Cursos</h2>
+            <div class="courses-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+
+                <div class="course-card">
+                    <div class="course-img"
+                        style="background-image: url('Logo for The Grid Tennis Club - Ace Your Brand Identity.jpg'); height: 200px; background-size: cover; background-position: center; border-radius: 15px 15px 0 0;">
+                    </div>
+                    <div class="course-info"
+                        style="padding: 1.5rem; background: white; border-radius: 0 0 15px 15px; border: 1px solid var(--blush);">
+                        <h3>Marketing Digital</h3>
+                        <p>Estrategias, branding y redes sociales.</p>
+                        <a href="curso-marketing.html" class="btn"
+                            style="display:block; text-align:center; margin-top:1rem;">Entrar al Curso</a>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-img"
+                        style="background-image: url('lippies.jpg'); height: 200px; background-size: cover; background-position: center; border-radius: 15px 15px 0 0;">
+                    </div>
+                    <div class="course-info"
+                        style="padding: 1.5rem; background: white; border-radius: 0 0 15px 15px; border: 1px solid var(--blush);">
+                        <h3>Taller de Moda</h3>
+                        <p>Diseño de colecciones y tendencias.</p>
+                        <a href="curso-moda.html" class="btn"
+                            style="display:block; text-align:center; margin-top:1rem;">Entrar al Curso</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="precios-premium">
+            <h2 class="section-title">Planes Web Premium</h2>
+            <div class="tabla-contenedor">
+                <table class="tabla-precios">
+                    <thead>
+                        <tr>
+                            <th>Beneficio</th>
+                            <th>Plan Emprendedor</th>
+                            <th>Plan Luxury</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Diseño Personalizado</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Dominio .com</td>
+                            <td>✅</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr>
+                            <td>Soporte 24/7</td>
+                            <td>❌</td>
+                            <td>✅</td>
+                        </tr>
+                        <tr class="fila-precio">
+                            <td>Inversión</td>
+                            <td class="monto">$199</td>
+                            <td class="monto">$399</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="contacto-final">
+            <div class="contacto-contenido">
+                <h2 class="section-title">¿Tienes dudas? ¡Hablemos!</h2>
+                <div class="iconos-contacto">
+                    <a href="#" class="icono-link"><span class="icono">📸</span>
+                        <p>Instagram</p>
+                    </a>
+                    <a href="https://wa.me/123456789" class="icono-link"><span class="icono">💬</span>
+                        <p>WhatsApp</p>
+                    </a>
+                    <a href="mailto:tuemail@ejemplo.com" class="icono-link"><span class="icono">✉️</span>
+                        <p>Email</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-simple">
+        <p>Academia Creativa Mariangel &copy; 2026</p>
+    </footer>
+</body>
+
+</html>

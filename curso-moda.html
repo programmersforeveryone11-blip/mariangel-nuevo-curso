@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Moda - Academia Mariangel</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .course-container {
+            display: flex;
+            height: calc(100vh - 70px);
+            margin-top: 70px;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: #fff;
+            border-right: 1px solid var(--blush);
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .module-nav {
+            list-style: none;
+        }
+
+        .module-nav li {
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .module-nav li:hover {
+            background: var(--champagne);
+        }
+
+        .module-nav li.active {
+            background: var(--blush);
+            border: 1px solid var(--tickle-pink);
+            font-weight: 600;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 3rem 10%;
+            background: #fdfdfd;
+        }
+
+        .content-page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .content-page.active {
+            display: block;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin: 2rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .quiz-box {
+            background: white;
+            border: 2px solid var(--blush);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .stars {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .stars.selected {
+            color: var(--sunset);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Mariangel</a>
+        <div style="color: var(--raspberry); font-weight: 600;">Curso: Diseño de Moda</div>
+    </header>
+
+    <div class="course-container">
+        <aside class="sidebar">
+            <ul class="module-nav">
+                <li onclick="showPage(1)" id="n1" class="active">Módulo 1: Historia y Tendencias</li>
+                <li onclick="showPage(2)" id="n2">Módulo 2: Textiles y Materiales</li>
+                <li onclick="showPage(3)" id="n3">Módulo 3: Patronaje y Corte</li>
+                <li onclick="showPage(4)" id="n4">Módulo 4: Ilustración de Moda</li>
+                <li onclick="showPage(5)" id="n5"
+                    style="color:var(--raspberry); border-top: 1px dashed var(--tickle-pink); margin-top:10px;">✨ Examen
+                    Final de Moda</li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+
+            <div id="p1" class="content-page active">
+                <h2>Módulo 1: Historia y Tendencias</h2>
+                <p>Exploramos la evolución de la moda desde el siglo XX hasta las pasarelas contemporáneas.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/S_CInM_q4Z8" allowfullscreen></iframe>
+                </div>
+                <p>Aprenderás a identificar los ciclos de la moda y cómo las tendencias regresan con toques modernos.
+                </p>
+            </div>
+
+            <div id="p2" class="content-page">
+                <h2>Módulo 2: Textiles y Materiales</h2>
+                <p>Conoce las fibras naturales y sintéticas. La base de todo gran diseño es la tela correcta.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/3z6fT8v9Rls" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="p3" class="content-page">
+                <h2>Módulo 3: Patronaje y Corte</h2>
+                <p>De la idea al papel. En este módulo vemos cómo crear moldes básicos para blusas y faldas.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/pS0O7VqF4m0" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="p4" class="content-page">
+                <h2>Módulo 4: Ilustración de Moda</h2>
+                <p>Aprende a dibujar figurines y a expresar tus ideas visualmente antes de coser.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/V61Ue7fP-6I" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div id="p5" class="content-page">
+                <h2>Examen de Certificación: Moda</h2>
+                <div class="quiz-box">
+                    <p><strong>Pregunta Final:</strong> ¿Cuál es la fibra natural que se obtiene del capullo de un
+                        gusano?</p>
+                    <div style="margin: 1rem 0;">
+                        <input type="radio" name="moda_q" id="opt1"> <label for="opt1">Algodón</label><br>
+                        <input type="radio" name="moda_q" id="correct_moda"> <label for="correct_moda">Seda</label><br>
+                        <input type="radio" name="moda_q" id="opt3"> <label for="opt3">Poliéster</label>
+                    </div>
+                    <button class="btn" onclick="validarExamenModa()">Enviar Respuestas</button>
+
+                    <div id="feedback" style="margin-top: 1.5rem; font-weight: bold;"></div>
+
+                    <div id="exito" style="display:none; margin-top:2rem;">
+                        <h3 style="color:var(--raspberry)">¡Felicidades! Nota: 100/100</h3>
+                        <p>Califica este curso:</p>
+                        <div class="stars" onclick="rate(1)">★</div>
+                        <div class="stars" onclick="rate(2)">★</div>
+                        <div class="stars" onclick="rate(3)">★</div>
+                        <div class="stars" onclick="rate(4)">★</div>
+                        <div class="stars" onclick="rate(5)">★</div>
+                        <br><br>
+                        <a href="certificados.html" class="btn" style="background: var(--sunset);">Ver mi Certificado
+                            (Lippies)</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showPage(n) {
+            document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.module-nav li').forEach(l => l.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+            document.getElementById('n' + n).classList.add('active');
+        }
+
+        function validarExamenModa() {
+            const res = document.getElementById('correct_moda').checked;
+            const feedback = document.getElementById('feedback');
+            if (res) {
+                feedback.innerHTML = "Aprobado con éxito.";
+                feedback.style.color = "green";
+                document.getElementById('exito').style.display = "block";
+            } else {
+                feedback.innerHTML = "Inténtalo de nuevo. Se requiere mínimo 70%.";
+                feedback.style.color = "red";
+            }
+        }
+
+        function rate(s) {
+            const stars = document.querySelectorAll('.stars');
+            stars.forEach((star, index) => {
+                if (index < s) star.classList.add('selected');
+                else star.classList.remove('selected');
+            });
+        }
+    </script>
+</body>
+
+</html>

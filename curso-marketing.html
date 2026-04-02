@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Digital - Cisco Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la interfaz del curso (Cisco Style) */
+        .course-container {
+            display: flex;
+            height: 100vh;
+            margin-top: 70px;
+            overflow: hidden;
+        }
+
+        /* Barra Lateral */
+        .sidebar {
+            width: 300px;
+            background: #f4f4f4;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .module-nav {
+            list-style: none;
+        }
+
+        .module-nav li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .module-nav li:hover {
+            background: var(--blush);
+        }
+
+        .module-nav li.active {
+            border-left: 4px solid var(--raspberry);
+            background: white;
+            font-weight: bold;
+        }
+
+        /* Contenido Central */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem 10%;
+            background: white;
+        }
+
+        .content-page {
+            display: none;
+        }
+
+        .content-page.active {
+            display: block;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            border-radius: 10px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Examen */
+        .quiz-container {
+            background: var(--champagne);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .rating {
+            color: var(--sunset);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Mariangel</a>
+        <div class="progress-info">Progreso: <span id="progress-val">0%</span></div>
+    </header>
+
+    <div class="course-container">
+        <aside class="sidebar">
+            <ul class="module-nav">
+                <li onclick="showModule(1)" id="m1" class="active">1. Fundamentos del Marketing</li>
+                <li onclick="showModule(2)" id="m2">2. Estrategia en Redes Sociales</li>
+                <li onclick="showModule(3)" id="m3">3. Branding e Identidad</li>
+                <li onclick="showModule(4)" id="m4">4. Analítica y Métricas</li>
+                <li onclick="showModule(5)" id="m5" style="color:var(--raspberry); font-weight:bold;">🏆 Examen Final
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content-area">
+
+            <div id="content-1" class="content-page active">
+                <h2>Módulo 1: Fundamentos</h2>
+                <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=800"
+                    class="img-placeholder" alt="Marketing">
+                <p>El marketing digital no es solo vender, es conectar. En este módulo aprenderás el concepto de
+                    "Inbound Marketing" y cómo crear un embudo de ventas que funcione...</p>
+                <ul>
+                    <li>Diferencia entre Marketing Tradicional y Digital.</li>
+                    <li>Definición del Buyer Persona.</li>
+                    <li>El viaje del cliente (Customer Journey).</li>
+                </ul>
+            </div>
+
+            <div id="content-2" class="content-page">
+                <h2>Módulo 2: Redes Sociales</h2>
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800"
+                    class="img-placeholder" alt="Social Media">
+                <p>Las redes sociales son el motor de la visibilidad moderna. Aquí exploramos algoritmos de TikTok e
+                    Instagram para maximizar el alcance orgánico...</p>
+            </div>
+
+            <div id="content-3" class="content-page">
+                <h2>Módulo 3: Branding</h2>
+                <img src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&w=800"
+                    class="img-placeholder" alt="Branding">
+                <p>Tu marca es lo que dicen de ti cuando no estás en la sala. Aprenderás psicología del color y
+                    tipografía aplicada al negocio...</p>
+            </div>
+
+            <div id="content-4" class="content-page">
+                <h2>Módulo 4: Analítica</h2>
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800"
+                    class="img-placeholder" alt="Analytics">
+                <p>Lo que no se mide, no se puede mejorar. Interpretación de KPI's y retorno de inversión (ROI)...</p>
+            </div>
+
+            <div id="content-5" class="content-page">
+                <h2>Examen de Certificación</h2>
+                <div class="quiz-container">
+                    <p><strong>Pregunta:</strong> ¿Qué métrica define el éxito de una campaña de reconocimiento de
+                        marca?</p>
+                    <input type="radio" name="q1" id="correct"> <label for="correct">Impresiones y Alcance</label><br>
+                    <input type="radio" name="q1"> <label>Número de ventas directas</label><br><br>
+
+                    <button class="btn" onclick="checkExam()">Finalizar Examen</button>
+                    <div id="result" style="margin-top:1rem; font-weight:bold;"></div>
+                </div>
+
+                <div id="rating-section" style="display:none; margin-top:2rem;">
+                    <h3>¡Curso Terminado! Califícanos:</h3>
+                    <div class="rating">★★★★★</div>
+                    <p>Tu certificado ha sido enviado a la sección correspondiente.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function showModule(num) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
+            // Quitar clase active de la nav
+            document.querySelectorAll('.module-nav li').forEach(li => li.classList.remove('active'));
+
+            // Mostrar la seleccionada
+            document.getElementById('content-' + num).classList.add('active');
+            document.getElementById('m' + num).classList.add('active');
+
+            // Actualizar barra de progreso (simulado)
+            document.getElementById('progress-val').innerText = (num * 20) + "%";
+        }
+
+        function checkExam() {
+            const isCorrect = document.getElementById('correct').checked;
+            const resDiv = document.getElementById('result');
+
+            if (isCorrect) {
+                resDiv.innerHTML = "Nota: 100/100 - ¡APROBADO!";
+                resDiv.style.color = "green";
+                document.getElementById('rating-section').style.display = "block";
+
+                // Guardar en "memoria" que pasó (esto es temporal en el navegador)
+                localStorage.setItem('marketing_passed', 'true');
+            } else {
+                resDiv.innerHTML = "Nota: 0/100 - Inténtalo de nuevo (Mínimo 70)";
+                resDiv.style.color = "red";
+            }
+        }
+    </script>
+</body>
+
+</html>
